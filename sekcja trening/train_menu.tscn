@@ -1,0 +1,135 @@
+[gd_scene format=3 uid="uid://dr21y52s80ssc"]
+
+[ext_resource type="PackedScene" uid="uid://q7jkvga3geon" path="res://sekcja trening/button.tscn" id="1_a35l5"]
+[ext_resource type="Script" uid="uid://caoijm4vtodb5" path="res://sekcja trening/trening scripts/train_menu.gd" id="1_cm8am"]
+[ext_resource type="Texture2D" uid="uid://cfqtpdqt2wul4" path="res://icon.svg" id="2_ikxif"]
+[ext_resource type="FontFile" uid="uid://vuhsjjko7nc1" path="res://Verdana.ttf" id="3_cm8am"]
+[ext_resource type="Script" uid="uid://coosqk2es46xl" path="res://sekcja trening/trening scripts/stat_display.gd" id="3_fu5al"]
+[ext_resource type="FontFile" uid="uid://brwmn0f80a2vc" path="res://arial.ttf" id="4_cm8am"]
+[ext_resource type="Script" uid="uid://efsj6st21nqd" path="res://sekcja trening/trening scripts/energy_display.gd" id="4_ljdot"]
+
+[node name="menu" type="Node2D" unique_id=785500823]
+script = ExtResource("1_cm8am")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=510282661]
+
+[node name="precyzja" parent="CanvasLayer" unique_id=2006746977 instance=ExtResource("1_a35l5")]
+position = Vector2(79, 1117.9999)
+scale = Vector2(4.23, 7.875)
+path = "res://sekcja trening/minigames/train_precyzja.tscn"
+
+[node name="Button" parent="CanvasLayer/precyzja" index="0" unique_id=7517479]
+offset_top = -0.804829
+offset_right = 30.023642
+offset_bottom = 15.195171
+metadata/_edit_use_anchors_ = true
+
+[node name="Icon2" type="Sprite2D" parent="CanvasLayer/precyzja" unique_id=123177513]
+position = Vector2(15.130026, 7.1111145)
+scale = Vector2(0.23640662, 0.12698413)
+texture = ExtResource("2_ikxif")
+
+[node name="speed" parent="CanvasLayer" unique_id=765545647 instance=ExtResource("1_a35l5")]
+position = Vector2(293, 1111)
+scale = Vector2(3.15, 6.475)
+path = "res://minigames/train_speed.tscn"
+
+[node name="Icon3" type="Sprite2D" parent="CanvasLayer/speed" unique_id=1624119534]
+position = Vector2(19.365074, 10.038605)
+scale = Vector2(0.3174603, 0.15444016)
+texture = ExtResource("2_ikxif")
+
+[node name="siła" parent="CanvasLayer" unique_id=908818906 instance=ExtResource("1_a35l5")]
+position = Vector2(510.00003, 1115.9999)
+scale = Vector2(3.215, 6.525)
+path = "res://minigames/train_tank.tscn"
+
+[node name="Icon4" type="Sprite2D" parent="CanvasLayer/siła" unique_id=1035047035]
+position = Vector2(18.973564, 9.195404)
+scale = Vector2(0.311042, 0.15325671)
+texture = ExtResource("2_ikxif")
+
+[node name="Node2D" type="Node2D" parent="CanvasLayer" unique_id=976780534]
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Node2D" unique_id=292777261]
+position = Vector2(73, 90.00001)
+scale = Vector2(0.328125, 0.515625)
+texture = ExtResource("2_ikxif")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/Node2D" unique_id=1189244613]
+offset_left = 113.0
+offset_top = 69.0
+offset_right = 217.0
+offset_bottom = 141.0
+theme_override_fonts/normal_font = ExtResource("3_cm8am")
+theme_override_font_sizes/normal_font_size = 35
+text = "0/0"
+script = ExtResource("4_ljdot")
+metadata/_edit_use_anchors_ = true
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1503454077]
+position = Vector2(365, 534)
+scale = Vector2(1.6328125, 2.9609375)
+texture = ExtResource("2_ikxif")
+
+[node name="precyzja_stat" type="Node2D" parent="." unique_id=825324977]
+position = Vector2(541, 48)
+script = ExtResource("3_fu5al")
+kind = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="precyzja_stat" unique_id=1718683116]
+position = Vector2(3.5, 7.5000033)
+scale = Vector2(1.5703125, 0.3984375)
+texture = ExtResource("2_ikxif")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="precyzja_stat" unique_id=248239915]
+offset_left = 112.0
+offset_top = -9.0
+offset_right = 230.0
+offset_bottom = 27.0
+theme_override_fonts/normal_font = ExtResource("4_cm8am")
+theme_override_font_sizes/normal_font_size = 32
+text = "0"
+metadata/_edit_use_anchors_ = true
+
+[node name="szybkość_stat" type="Node2D" parent="." unique_id=2021830752]
+position = Vector2(542, 113)
+script = ExtResource("3_fu5al")
+kind = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="szybkość_stat" unique_id=1610555229]
+position = Vector2(3.5, 7.5000033)
+scale = Vector2(1.5703125, 0.3984375)
+texture = ExtResource("2_ikxif")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="szybkość_stat" unique_id=988578328]
+offset_left = 112.0
+offset_top = -9.0
+offset_right = 230.0
+offset_bottom = 27.0
+theme_override_fonts/normal_font = ExtResource("4_cm8am")
+theme_override_font_sizes/normal_font_size = 32
+text = "0"
+metadata/_edit_use_anchors_ = true
+
+[node name="siła_stat" type="Node2D" parent="." unique_id=273367903]
+position = Vector2(542, 182)
+script = ExtResource("3_fu5al")
+kind = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="siła_stat" unique_id=1643321932]
+position = Vector2(3.5, 7.5000033)
+scale = Vector2(1.5703125, 0.3984375)
+texture = ExtResource("2_ikxif")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="siła_stat" unique_id=226254074]
+offset_left = 112.0
+offset_top = -9.0
+offset_right = 230.0
+offset_bottom = 27.0
+theme_override_fonts/normal_font = ExtResource("4_cm8am")
+theme_override_font_sizes/normal_font_size = 32
+text = "0"
+metadata/_edit_use_anchors_ = true
+
+[editable path="CanvasLayer/precyzja"]

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://c8f2e0otr5jyt"]
+
+[ext_resource type="FontFile" uid="uid://vuhsjjko7nc1" path="res://Verdana.ttf" id="1_bt1gb"]
+[ext_resource type="Script" uid="uid://bhtwbdiix4nrl" path="res://sekcja trening/trening scripts/answer_button.gd" id="2_t156a"]
+
+[node name="Answer_button" type="Button" unique_id=1732109414]
+offset_right = 340.0
+offset_bottom = 164.0
+theme_override_fonts/font = ExtResource("1_bt1gb")
+theme_override_font_sizes/font_size = 32
+script = ExtResource("2_t156a")
+metadata/is_correct = false
+
+[connection signal="button_down" from="." to="." method="_on_button_down"]

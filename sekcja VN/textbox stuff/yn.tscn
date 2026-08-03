@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://cirvyehtoa4ei"]
+
+[ext_resource type="Script" uid="uid://bxrs6gxe3oc17" path="res://sekcja VN/textbox stuff/yn.gd" id="1_ple18"]
+
+[sub_resource type="Theme" id="Theme_2mqbm"]
+
+[node name="yn" type="CanvasLayer" unique_id=1446694074]
+script = ExtResource("1_ple18")
+
+[node name="Tak" type="Button" parent="." unique_id=258243375]
+z_index = 1
+anchors_preset = -1
+anchor_left = 0.053000003
+anchor_top = 0.84900004
+anchor_right = 0.45700002
+anchor_bottom = 0.97300005
+offset_left = -0.16000366
+offset_top = 0.27990723
+offset_right = -0.040008545
+offset_bottom = 0.5599365
+theme = SubResource("Theme_2mqbm")
+theme_override_font_sizes/font_size = 64
+text = "Tak"
+
+[node name="Nie" type="Button" parent="." unique_id=1098619883]
+anchors_preset = -1
+anchor_left = 0.526
+anchor_top = 0.84900004
+anchor_right = 0.93100005
+anchor_bottom = 0.97400004
+offset_left = 0.27996826
+offset_top = 0.27990723
+offset_right = -0.32006836
+offset_bottom = 0.27990723
+theme_override_font_sizes/font_size = 64
+text = "Nie"
+
+[connection signal="button_down" from="Tak" to="." method="tak_button_down"]
+[connection signal="button_down" from="Nie" to="." method="nie_button_down"]

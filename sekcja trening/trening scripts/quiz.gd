@@ -1,0 +1,90 @@
+extends CanvasLayer
+
+#wczytwanie z pytania.json
+var quiz_data = {}
+var button_positions
+var answer_button_scene := preload("res://sekcja trening/answer_button.tscn")
+var button_size_x #if changes in answer_button.tscn it has to be manutally changed here
+
+#inicjowanie answer_button z losowymi odpowiedziami
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	button_size_x = 340.0/720.0
+	button_positions = [
+Vector2(10, 2*get_window().size.y/3),
+Vector2(10, get_window().size.y/2),
+Vector2(get_window().size.x/2 +10, 2*get_window().size.y/3),
+Vector2(get_window().size.x/2 +10, get_window().size.y/2)
+]
+	#print(button_size_x)
+	#print(button_size_x*get_window().size.x)
+	# Replace with function body.
+	load_quiz_file("res://sekcja trening/pytania.json")
+	var question_dict = get_a_question()
+	find_child("question_text").text = question_dict.keys()[0]
+	var answers = question_dict.values()
+	var answers_dic = answers[0] #this makes it a dictionary
+	var count = 0
+	for answer in answers_dic.keys(): #each loop makes ne button
+		intantiete_button(button_positions[count], answer, int(answers_dic[answer])) 
+		count+=1
+	count = 0
+	
+	
+func load_questions(): #loads questions into question bag
+	if(train_globals.question_bag.is_empty()):
+		for level in train_globals.question_pool: #"intro"
+			for question in quiz_data[level]:
+				train_globals.question_bag.push_back({question : quiz_data[level][question]})
+
+func get_a_question()->Dictionary: #gets a random question for use in displaying a question
+	if(train_globals.question_bag.is_empty()):
+		load_questions()
+		train_globals.question_bag.shuffle()
+	return(train_globals.question_bag.pop_back())
+
+func load_quiz_file(path: String):
+	var file = FileAccess.open(path, FileAccess.READ)
+	if file:
+		var text = file.get_as_text()
+		var parsed = JSON.parse_string(text)
+		if parsed is Dictionary:
+			quiz_data = parsed
+		else:
+			push_error("Dialogue JSON is not valid.")
+	else:
+		push_error("Could not load dialogue file at: " + path)
+		
+func intantiete_button(position: Vector2, answer_text: String, answer_is_correct: bool):
+	var button = answer_button_scene.instantiate()
+	add_child(button)
+	button.position = position
+	button.answered.connect(_tapped_answer_handler)
+	button.text = answer_text
+	button.set_meta("is_correct",answer_is_correct )
+	
+	
+func _tapped_answer_handler(is_correct: bool):
+	if(is_correct):
+		train_globals.precyzja+=5
+	else:
+		train_globals.precyzja+=1
+	train_globals.energy -= 1
+	#print("xpxle")
+	if(train_globals.energy <=0): #training ended
+		train_globals.energy = train_globals.max_energy 
+		if(!train_globals.scene_chain.is_empty()): #moves to next segment of the story
+			get_tree().change_scene_to_file(train_globals.scene_chain.pop_front())
+		else:
+			print("the end")
+	else:
+		get_tree().change_scene_to_file("res://sekcja trening/train_menu.tscn")
+	print(is_correct)	
+	
+	
+	
+	
+	
+	
+	
+	

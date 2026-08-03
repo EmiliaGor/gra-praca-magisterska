@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://c4wnmnebcp0qh"]
+
+[ext_resource type="Script" uid="uid://bioa2xtphahem" path="res://sekcja trening/minigames/minigame_scripts/ball_spawner.gd" id="1_2ll3t"]
+[ext_resource type="Texture2D" uid="uid://cfqtpdqt2wul4" path="res://icon.svg" id="2_3exxb"]
+[ext_resource type="PackedScene" uid="uid://cm3m20msa1slj" path="res://sekcja trening/minigames/brick.tscn" id="3_jic82"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_gf8hn"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_6wxp7"]
+distance = 7.0
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_r8ocf"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ehhe5"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_un8ba"]
+size = Vector2(772, 58)
+
+[node name="train_precyzja" type="Node2D" unique_id=794721442]
+
+[node name="wall1" type="StaticBody2D" parent="." unique_id=1735155058]
+position = Vector2(320, 9)
+physics_material_override = SubResource("PhysicsMaterial_gf8hn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wall1" unique_id=2025732091]
+rotation = 3.1415927
+shape = SubResource("WorldBoundaryShape2D_6wxp7")
+
+[node name="wall2" type="StaticBody2D" parent="." unique_id=2018085007]
+position = Vector2(9, 633)
+physics_material_override = SubResource("PhysicsMaterial_r8ocf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wall2" unique_id=1287042417]
+rotation = 1.5707964
+shape = SubResource("WorldBoundaryShape2D_6wxp7")
+
+[node name="wall 3" type="StaticBody2D" parent="." unique_id=207399409]
+position = Vector2(711, 627)
+physics_material_override = SubResource("PhysicsMaterial_ehhe5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wall 3" unique_id=1731430976]
+rotation = -1.5707964
+shape = SubResource("WorldBoundaryShape2D_6wxp7")
+
+[node name="ball spawner" type="Node2D" parent="." unique_id=156934301]
+position = Vector2(374, 1137)
+script = ExtResource("1_2ll3t")
+
+[node name="Sprite2D" type="Sprite2D" parent="ball spawner" unique_id=2109335483]
+position = Vector2(-5.0000095, -10.000015)
+scale = Vector2(0.68749976, 0.68749976)
+texture = ExtResource("2_3exxb")
+
+[node name="Area2D" type="Area2D" parent="ball spawner" unique_id=1280752627]
+position = Vector2(19, 81)
+collision_layer = 3
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ball spawner/Area2D" unique_id=537145781]
+position = Vector2(-21, 7)
+shape = SubResource("RectangleShape2D_un8ba")
+
+[node name="brick" parent="." unique_id=1731662895 instance=ExtResource("3_jic82")]
+position = Vector2(367, 817)
+collision_layer = 3
+collision_mask = 3
+max_contacts_reported = 7
+
+[connection signal="body_entered" from="ball spawner/Area2D" to="ball spawner" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="brick" to="ball spawner" method="_on_brick_body_entered"]

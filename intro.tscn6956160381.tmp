@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bdkcpwdjr3dc"]
+
+[ext_resource type="PackedScene" uid="uid://clmsynjo4hj64" path="res://textbox stuff/textbox.tscn" id="1_s2ta7"]
+[ext_resource type="Texture2D" uid="uid://b5qn3r66asbhw" path="res://textbox stuff/Zrzut ekranu 2026-05-13 194143.png" id="2_ayt76"]
+
+[node name="Node2D" type="Node2D" unique_id=1734529346]
+
+[node name="Textbox" parent="." unique_id=1927863204 instance=ExtResource("1_s2ta7")]
+offset = Vector2(0, 1040)
+transform = Transform2D(1, 0, 0, 1, 0, 1040)
+metadata/segment = "intro"
+metadata/part = "1"
+
+[node name="ZrzutEkranu20260513194143" type="Sprite2D" parent="." unique_id=1578476489]
+position = Vector2(349.375, 649.8524)
+scale = Vector2(1.2897589, 1.2897589)
+texture = ExtResource("2_ayt76")

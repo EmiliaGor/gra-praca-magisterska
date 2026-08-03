@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://8put74rslmrm"]
+
+[node name="Test" type="Node2D" unique_id=859986627]
+
+[node name="Label" type="Label" parent="." unique_id=1981649195]
+offset_right = 719.0
+offset_bottom = 496.0
+text = "to be continued"

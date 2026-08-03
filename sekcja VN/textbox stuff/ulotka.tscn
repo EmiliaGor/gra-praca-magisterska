@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://di5r4jndyvlb"]
+
+[ext_resource type="Texture2D" uid="uid://bdy7ey0rgbagw" path="res://sekcja VN/VN_sprites/ulotka.png" id="2_57jjs"]
+
+[node name="obraz" type="Node2D" unique_id=1695494770]
+
+[node name="Ulotka" type="Sprite2D" parent="." unique_id=2031045603]
+position = Vector2(362, 474)
+texture = ExtResource("2_57jjs")
+region_enabled = true
+region_rect = Rect2(28.67926, 4.47451, 674.25635, 762.5255)

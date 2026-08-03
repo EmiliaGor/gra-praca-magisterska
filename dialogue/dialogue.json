@@ -1,0 +1,98 @@
+{
+	"intro": {
+		"1": [
+			"Dzień dobry!",
+			"Dziś twój wielki dzień!",
+			"Nowa szkoła, nowe okazje, nowe przygody!",
+			"Stresujesz się?",
+			"&yn"
+		],
+		"1y": [
+			"Może powtórzenie tego czego możesz się spodziewać pomoże - ulotka",
+			"&swap",
+			"res://sekcja VN/VN_sprites/ulotka.png",
+			"...",
+			"[Po przeczytaniu ulotki i zjedzeniu śniadania mama odprowadza cię do szkoły]",
+			"&scene",
+			"res://sekcja VN/intro_szkola.tscn"
+		],
+		"1n": [
+			"Przygotowana na wszystko! Ale jeżeli chcesz się dodatkowo przygotować mam tutaj ultokę! - ulotka",
+			"&swap",
+			"res://sekcja VN/VN_sprites/ulotka.png",
+			"...",
+			"[Po przeczytaniu ulotki i zjedzeniu śniadania mama odprowadza cię do szkoły]",
+			"&scene",
+			"res://sekcja VN/intro_szkola.tscn"
+		]
+  },
+	"intro_szkola":{
+		"1": [
+			"[Po pożegnaniu z mamą jesteś pozostawiona w obszernym gabinecie]",
+			"[Przed tobą w wygodnym fotelu sizedzi starza Pani.]",
+			"Witaj. Na imię mam Esmeralda i mam na celu pomóc ci w zrozumieniu siebie i świata",
+			"Jesteś tu ponieważ prawdopodbnie potrzebujesz pomocy w zrozumieniu czym jest autyzm",
+			"i co bycie na spektrum autyzmu może oznaczać dla ciebie",
+			"Niektóre dzieci takie jak ty mogą odbierać świat w sposób inny niż większość.",
+			"Nie jest to samo w sobie problemem. Bycie innym jest ok.",
+			"Dlatego zamiast innych zwrotów mówimy \"osoby z ASD\" lub \"osoby z autyzmem\"",
+			"Na osoby bez autyzmu za to często mówimy: \"osoby neurotypowe\"",
+			"Jednak może to utrudniać życie.",
+			"Zwłaszcza jeżeli chodzi o komunikację z innymi ludźmi",
+			"Później więcej ci o tym opowiem ale teraz powinniśmy się zająć Stworkiem. ", 
+			"&swap",
+			"res://sekcja VN/VN_sprites/menu treningu.png",
+			"Oto stworek",
+			"&swap",
+			"res://sekcja VN/VN_sprites/menu treningu oto Stworek.png",
+			"Prócz zwykłych zajęć twoim zadaniem będzie opieka nad nim i ćwiczenie go do zawodów",
+			"&swap",
+			"res://sekcja VN/VN_sprites/menu treningu oto staty.png",
+			"To jak szybki, silny i celny jest twój Stworek jest reprezentowane za pomocą punktów cech",
+			"Możesz zdobyć więcej punktów cech grając w gry razem ze stworkiem",
+			"a po każdej sesji będą zadawane pytanie o tym czego się nauczyłaś na temat ASD.",
+			"&swap",
+			"res://sekcja VN/VN_sprites/menu treningu oto gry.png",
+			"Każda cecha ma odpowiadającą jej grę za chwilę będziesz mogła uruchomić jedną z nich tapnięciem.",
+			"&swap",
+			"res://sekcja VN/VN_sprites/menu treningu oto energia.png",
+			"To ile razy możesz bawić się ze stworkiem zależy od energii stoworka",
+			"więc sprubój wyciągnąć jak najwięcej z każdej sesji dobrze grając w gry i odpowiadając poprawnie na pytania.",
+			"Miłej zabawy!",
+			"&end"
+		]
+	},
+	"komunikacja": {
+		"1": [
+			"Jedną z częstych przeszkód dla osób z autzymem może być komunikacja.",
+			"Osoby bez autyzmu często komunikują się w sposób który nie przychodzi osobom z asd normalnie",
+			"Częste problemy to: przenośnie, wyraz twarzy, kontakt wzrokowy, gestykulacja i język ciała.",
+			"Które z nich sprawiają ci problem?",
+			"[Dodać ćwiczenie o to pytające - zamknięte]"
+			],
+		"idiomy": [
+			"Osoby bez autyzmu często używają słów niezgodnie z ich znaczeniem.",
+			"Nie jest to forma żartu ani celowa próba wprowadzenia ludzi w błąd.",
+			"Po prostu tak używają języka",
+			"Częste jest używanie dokładnych wyrażeń gdy mają na myśli coś bardziej ogólnego",
+			"Na przykład\"Daj mi minute\" oznacza zajmę się tym wkrótce a nie za dokładnie 60 sekund",
+			"Innym typem wyrażeń nie dosłownych są wyolbrzymienia.",
+			"\"Umieram z głodu\" oznacza że ktoś jest bardzo głodny ale tak naprawdę nie umiera.",
+			"Niektóre takie wyrażenia może być ciężej rozpoznać są to tak zwane idiomy",
+			"Na przykład \"Po ptakach\" oznacza że jest już za późno by coś zrobić",
+			"A \"Gruba ryba\" to ktoś ważny.",
+			"Jeśli nie wiesz co ktoś próbował przekazać zawsze możesz go zapytać!",
+			"Czy znasz jakieś inne wyrażenia jak te? Morzesz zapytać swojich rodziców i przyjaciół by poznać więcej.",
+			"[Dodać ćwiczenie]"
+		],
+		"mimika":[
+			"Większoś osób bez autyzmu wyraża swoje emocje zapomocą mimiki - wyrazu twarzy.",
+			"Jest to coś co przychodzi im odruchowo.",
+			"Miny mogą być odczytywane i interpretowane.",
+			"Na przykład dla osób bez ASD uśmiech oznacza że ta osoba jest szczęśliwa.",
+			"A brak uśmiechu może być odczytany jako niezadowolenie.",
+			"Jeżeli masz problemy z mimiką to osoby w twoim otoczeniu mogą wyciągać błędne wniąski na temat tego jak się czujesz",
+			"Może być "
+		]
+	}
+}
