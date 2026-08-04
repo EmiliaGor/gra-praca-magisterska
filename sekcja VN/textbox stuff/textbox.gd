@@ -18,6 +18,13 @@ var current_line = ""
 func _ready():
 	# Called when the node is added to the scene. Hides the textbox initially.
 	#hide_textbox()
+	#set_meta
+	if(!train_globals.text_list.is_empty()):
+		var list = train_globals.text_list.pop_front()
+		set_meta("segment", list[0])
+		set_meta("part", list[1])
+	else:
+		print("nie ma tekstu do wczytania")
 	text_queue = dialogue_manager.get_dialogue(get_meta("segment"), (get_meta("part")))
 	var child = find_child("sprite")
 	child.global_position.y = get_viewport().get_visible_rect().size.y*0.8 - (child.texture.get_height()/2)
@@ -78,12 +85,12 @@ func display_text():
 	elif(current_line.begins_with("&swap")):
 		var sprite_path = text_queue.pop_front()
 		sprite_swap(sprite_path)
-		
 	elif(current_line.begins_with("&scene")):
 		var scene_path = text_queue.pop_front()
 		get_tree().change_scene_to_file(scene_path)
 	elif(current_line.begins_with("&end")):
 		get_tree().change_scene_to_file("res://sekcja trening/train_menu.tscn")
+		queue_free()
 	else:
 		label.text = current_line
 		show_textbox()
@@ -134,3 +141,4 @@ func _on_yn_choice_made(choice):
 		set_meta("part",get_meta("part") + "n" )
 		update_path()
 	show_textbox()
+	

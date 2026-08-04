@@ -6,6 +6,9 @@ var button_positions
 var answer_button_scene := preload("res://sekcja trening/answer_button.tscn")
 var button_size_x #if changes in answer_button.tscn it has to be manutally changed here
 
+const SCENE_PATH := "res://sekcja VN/mentorka.tscn"
+
+
 #inicjowanie answer_button z losowymi odpowiedziami
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -73,9 +76,17 @@ func _tapped_answer_handler(is_correct: bool):
 	#print("xpxle")
 	if(train_globals.energy <=0): #training ended
 		train_globals.energy = train_globals.max_energy 
-		if(!train_globals.scene_chain.is_empty()): #moves to next segment of the story
-			get_tree().change_scene_to_file(train_globals.scene_chain.pop_front())
-		else:
+		if(!train_globals.text_list.is_empty()): #moves to next segment of the story
+			var scene: PackedScene = load(SCENE_PATH)
+			var instance: Node = scene.instantiate()
+			#var data = train_globals.text_list.pop_front()
+			#print(data[0])
+			#instance.get_child(0).set_meta("Segment",data[0])
+			#instance.get_child(0).set_meta("Part",data[1])
+			#instance.get_child(0).refresh()
+			add_sibling(instance)
+			#get_tree().change_scene_to_node(instance)
+			queue_free()
 			print("the end")
 	else:
 		get_tree().change_scene_to_file("res://sekcja trening/train_menu.tscn")

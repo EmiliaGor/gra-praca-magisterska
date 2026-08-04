@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dlhu630u0xqj5"]
+
+[ext_resource type="PackedScene" uid="uid://clmsynjo4hj64" path="res://sekcja VN/textbox stuff/textbox.tscn" id="1_0ogqj"]
+[ext_resource type="Texture2D" uid="uid://r0l3bkldgvje" path="res://sekcja VN/VN_sprites/Telemachus_and_Mentor1.JPG" id="2_i50un"]
+
+[node name="mentorka" type="Node2D" unique_id=2124040987]
+
+[node name="Textbox" parent="." unique_id=1927863204 instance=ExtResource("1_0ogqj")]
+
+[node name="sprite" parent="Textbox" index="2" unique_id=1980694096]
+texture = ExtResource("2_i50un")
+
+[editable path="Textbox"]

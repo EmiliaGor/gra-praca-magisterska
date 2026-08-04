@@ -8,4 +8,4 @@ var max_energy = 3
 var question_pool = ["intro"] #the pool of questions player is learning 
 var question_bag = [] #here we put questions in a dictionary form from which random ones are pulled with shuffle
 
-var scene_chain = ["res://sekcja VN/komunikacja.tscn"]
+var text_list = [["komunikacja", "1"], ["komunikacja", "idiomy" ], ["komunikacja", "mimika" ]]

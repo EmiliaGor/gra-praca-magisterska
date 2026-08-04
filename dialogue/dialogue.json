@@ -68,7 +68,8 @@
 			"Osoby bez autyzmu często komunikują się w sposób który nie przychodzi osobom z asd normalnie",
 			"Częste problemy to: przenośnie, wyraz twarzy, kontakt wzrokowy, gestykulacja i język ciała.",
 			"Które z nich sprawiają ci problem?",
-			"[Dodać ćwiczenie o to pytające - zamknięte]"
+			"[Dodać ćwiczenie o to pytające - zamknięte]",
+			"&end"
 			],
 		"idiomy": [
 			"Osoby bez autyzmu często używają słów niezgodnie z ich znaczeniem.",
@@ -83,7 +84,8 @@
 			"A \"Gruba ryba\" to ktoś ważny.",
 			"Jeśli nie wiesz co ktoś próbował przekazać zawsze możesz go zapytać!",
 			"Czy znasz jakieś inne wyrażenia jak te? Morzesz zapytać swojich rodziców i przyjaciół by poznać więcej.",
-			"[Dodać ćwiczenie]"
+			"[Dodać ćwiczenie]",
+			"&end"
 		],
 		"mimika":[
 			"Większoś osób bez autyzmu wyraża swoje emocje zapomocą mimiki - wyrazu twarzy.",
