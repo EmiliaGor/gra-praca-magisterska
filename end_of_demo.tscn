@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://ch82gg1ohnnx7"]
+
+[node name="end of demo" type="Node2D" unique_id=971410365]
+
+[node name="Label" type="Label" parent="." unique_id=825556870]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 32
+text = "end of demo"

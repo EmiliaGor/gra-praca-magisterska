@@ -14,39 +14,34 @@ script = ExtResource("1_cm8am")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=510282661]
 
 [node name="precyzja" parent="CanvasLayer" unique_id=2006746977 instance=ExtResource("1_a35l5")]
-position = Vector2(79, 1117.9999)
+position = Vector2(200, 1120)
 scale = Vector2(4.23, 7.875)
 path = "res://sekcja trening/minigames/train_precyzja.tscn"
 
 [node name="Button" parent="CanvasLayer/precyzja" index="0" unique_id=7517479]
-offset_top = -0.804829
-offset_right = 30.023642
-offset_bottom = 15.195171
+offset_left = -14.893618
+offset_top = -7.8730183
+offset_right = 15.130024
+offset_bottom = 8.126982
 metadata/_edit_use_anchors_ = true
 
 [node name="Icon2" type="Sprite2D" parent="CanvasLayer/precyzja" unique_id=123177513]
-position = Vector2(15.130026, 7.1111145)
 scale = Vector2(0.23640662, 0.12698413)
 texture = ExtResource("2_ikxif")
 
 [node name="speed" parent="CanvasLayer" unique_id=765545647 instance=ExtResource("1_a35l5")]
-position = Vector2(293, 1111)
+position = Vector2(536, 1120)
 scale = Vector2(3.15, 6.475)
 path = "res://minigames/train_speed.tscn"
 
+[node name="Button" parent="CanvasLayer/speed" index="0" unique_id=7517479]
+offset_left = -20.0
+offset_top = -9.575287
+offset_right = 20.31746
+offset_bottom = 9.729736
+
 [node name="Icon3" type="Sprite2D" parent="CanvasLayer/speed" unique_id=1624119534]
-position = Vector2(19.365074, 10.038605)
 scale = Vector2(0.3174603, 0.15444016)
-texture = ExtResource("2_ikxif")
-
-[node name="siła" parent="CanvasLayer" unique_id=908818906 instance=ExtResource("1_a35l5")]
-position = Vector2(510.00003, 1115.9999)
-scale = Vector2(3.215, 6.525)
-path = "res://minigames/train_tank.tscn"
-
-[node name="Icon4" type="Sprite2D" parent="CanvasLayer/siła" unique_id=1035047035]
-position = Vector2(18.973564, 9.195404)
-scale = Vector2(0.311042, 0.15325671)
 texture = ExtResource("2_ikxif")
 
 [node name="Node2D" type="Node2D" parent="CanvasLayer" unique_id=976780534]
@@ -112,24 +107,5 @@ theme_override_font_sizes/normal_font_size = 32
 text = "0"
 metadata/_edit_use_anchors_ = true
 
-[node name="siła_stat" type="Node2D" parent="." unique_id=273367903]
-position = Vector2(542, 182)
-script = ExtResource("3_fu5al")
-kind = 3
-
-[node name="Sprite2D" type="Sprite2D" parent="siła_stat" unique_id=1643321932]
-position = Vector2(3.5, 7.5000033)
-scale = Vector2(1.5703125, 0.3984375)
-texture = ExtResource("2_ikxif")
-
-[node name="RichTextLabel" type="RichTextLabel" parent="siła_stat" unique_id=226254074]
-offset_left = 112.0
-offset_top = -9.0
-offset_right = 230.0
-offset_bottom = 27.0
-theme_override_fonts/normal_font = ExtResource("4_cm8am")
-theme_override_font_sizes/normal_font_size = 32
-text = "0"
-metadata/_edit_use_anchors_ = true
-
 [editable path="CanvasLayer/precyzja"]
+[editable path="CanvasLayer/speed"]

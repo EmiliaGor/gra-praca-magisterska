@@ -1,20 +1,35 @@
 extends Node2D
 var ball = preload("res://sekcja trening/minigames/ball.tscn")
+var loose_scene := preload("res://sekcja trening/minigames/loose_minigame.tscn")
+
 var ball_ammo_count: int
 var balls_on_screen: int
+@export var number_of_shots: int =3
+
+var label
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	ball_ammo_count = 20
+	label = get_child(-1)
+	ball_ammo_count = 10
 	balls_on_screen = 0
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-	pass
+	label.text = "Pozostałe strzały: " + str(number_of_shots)
+	if number_of_shots <= 0:
+		print("przegrana")
+		train_globals.precyzja +=2 #punkty za wygraną
+		var tree = get_tree()
+		get_parent().add_child(loose_scene.instantiate())
+		await get_tree().create_timer(2.0).timeout
+		tree.call_deferred("change_scene_to_file", "res://sekcja trening/quiz.tscn")
+		call_deferred("queue_free")
 	
 func _unhandled_input(event):
 	if event is InputEventScreenTouch:
 		#gdy klik and nie ma piłek na ekranie and nie celujemy poniżej
 		if !event.pressed and balls_on_screen==0 and (event.position - global_position).normalized().y<-0.1:
+			number_of_shots -= 1
 			for i in ball_ammo_count:
 				var ball_inst = ball.instantiate()
 				add_child(ball_inst)

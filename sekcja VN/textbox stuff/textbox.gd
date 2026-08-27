@@ -15,10 +15,13 @@ var current_state = State.READY
 var text_queue = []
 var current_line = ""
 
+var timer := Timer.new()
+
 func _ready():
-	# Called when the node is added to the scene. Hides the textbox initially.
-	#hide_textbox()
-	#set_meta
+	add_child(timer)
+	timer.wait_time = 2.0
+	timer.one_shot = true
+	timer.timeout.connect(func(): find_child("Button").visible = true)
 	if(!train_globals.text_list.is_empty()):
 		var list = train_globals.text_list.pop_front()
 		set_meta("segment", list[0])
@@ -29,13 +32,7 @@ func _ready():
 	var child = find_child("sprite")
 	child.global_position.y = get_viewport().get_visible_rect().size.y*0.8 - (child.texture.get_height()/2)
 	child.global_position.x = get_viewport().get_visible_rect().size.x / 2
-
-	
-	#sprite_swap("res://VN_sprites/mama_placeholder.png")
 	display_text()
-func _process(_delta):
-	#print( get_viewport().get_visible_rect().size)
-	pass
 
 func queue_text(next_text):
 	# Adds a new line of text to the dialogue queue.
@@ -63,17 +60,15 @@ func display_text():
 		change_state(State.FINISHED)
 		print("finished text")
 		return
-	current_line = text_queue.pop_front() #tu sprawdzam teks pod względem komend
+	current_line = text_queue.pop_front() 
+	#tu sprawdzam teks pod względem komend
 	if(current_line.begins_with("&yn")):
-		#find_child("Button").visible=false 
 		hide_textbox()
 		#tworzymy pytanie
 		var yn_instance = yn_scene.instantiate()
 		yn_instance.choice_made.connect(_on_yn_choice_made) #by sygnał działał
 		add_child(yn_instance)
 	elif(current_line.begins_with("&obraz")):
-		#print("aaa")
-		#empty_line()
 		var obr_path = text_queue.pop_front()
 		var obr = load(obr_path)
 		if(obr == null):
@@ -99,6 +94,8 @@ func display_text():
 func show_next_line():
 	# Displays the next line in the queue, or finishes dialogue if the queue is empty.
 	display_text()
+	timer.start()
+	find_child("Button").visible = false
 
 func update_path():
 	text_queue = dialogue_manager.get_dialogue(get_meta("segment"), (get_meta("part")))

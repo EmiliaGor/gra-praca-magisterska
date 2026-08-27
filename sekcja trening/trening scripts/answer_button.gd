@@ -12,4 +12,8 @@ func _process(delta):
 
 
 func _on_button_down():
+	if get_meta("is_correct"):
+		modulate = Color(0, 1, 0, 1)
+	else: 
+		modulate = Color(1,0, 0, 1)
 	answered.emit(get_meta("is_correct"))

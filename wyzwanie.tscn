@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://c8rgrxujf8xmm"]
+
+[ext_resource type="Script" uid="uid://mlnbh4i0r472" path="res://wyzwanie.gd" id="1_jxecv"]
+
+[node name="wyzwanie" type="Node2D" unique_id=382466705]
+script = ExtResource("1_jxecv")
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=507115618]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[connection signal="finished" from="VideoStreamPlayer" to="." method="_on_video_stream_player_finished"]

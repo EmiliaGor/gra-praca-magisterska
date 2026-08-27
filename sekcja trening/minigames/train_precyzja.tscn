@@ -66,6 +66,13 @@ collision_mask = 2
 position = Vector2(-21, 7)
 shape = SubResource("RectangleShape2D_un8ba")
 
+[node name="Label" type="Label" parent="ball spawner" unique_id=473287594]
+offset_left = -348.0
+offset_top = -1114.0
+offset_right = -91.0
+offset_bottom = -1047.0
+theme_override_font_sizes/font_size = 32
+
 [node name="brick" parent="." unique_id=1731662895 instance=ExtResource("3_jic82")]
 position = Vector2(217, 402)
 collision_layer = 3

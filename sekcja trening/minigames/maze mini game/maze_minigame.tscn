@@ -1,37 +1,71 @@
 [gd_scene format=4 uid="uid://bxf6q54ihg4od"]
 
-[ext_resource type="Texture2D" uid="uid://bmdm8o4oq3a0w" path="res://sekcja trening/minigames/maze mini game/tileset.png" id="1_icgdy"]
 [ext_resource type="Script" uid="uid://b0qonok4xssoo" path="res://sekcja trening/minigames/maze mini game/tile_map_layer.gd" id="2_vv7j8"]
 [ext_resource type="Script" uid="uid://cfyx27i2bpbf7" path="res://sekcja trening/minigames/maze mini game/player.gd" id="3_ck6uk"]
 [ext_resource type="Texture2D" uid="uid://cfqtpdqt2wul4" path="res://icon.svg" id="4_x1707"]
+[ext_resource type="Texture2D" uid="uid://bhvi3ws60wvrj" path="res://sekcja trening/minigames/ball sprite.png" id="5_x1707"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_icgdy"]
-texture = ExtResource("1_icgdy")
-margins = Vector2i(10, 0)
-texture_region_size = Vector2i(50, 50)
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ck6uk"]
+load_path = "res://.godot/imported/tilemap.png-acc9cb2437107586093a9be1b97865b8.ctex"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_knjha"]
+texture = SubResource("CompressedTexture2D_ck6uk")
+margins = Vector2i(17, 6)
+separation = Vector2i(4, 0)
+texture_region_size = Vector2i(100, 100)
 0:0/0 = 0
 1:0/0 = 0
-2:0/0 = 0
 
-[sub_resource type="TileSet" id="TileSet_pkl07"]
-tile_size = Vector2i(50, 50)
-terrain_set_0/mode = 0
-navigation_layer_0/layers = 1
-navigation_layer_1/layers = 0
-sources/1 = SubResource("TileSetAtlasSource_icgdy")
+[sub_resource type="TileSet" id="TileSet_lm2be"]
+tile_size = Vector2i(100, 100)
+sources/1 = SubResource("TileSetAtlasSource_knjha")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ck6uk"]
+size = Vector2(83, 76)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_knjha"]
+size = Vector2(34, 29)
 
 [node name="maze minigame" type="Node2D" unique_id=1975211117]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=600582633]
-position = Vector2(35, 15)
-tile_map_data = PackedByteArray("AAD//wAAAQAAAAAAAAD//wEAAQAAAAAAAAD//wIAAQAAAAAAAAD//wMAAQAAAAAAAAD//wQAAQAAAAAAAAD//wUAAQAAAAAAAAD//wYAAQAAAAAAAAD//wcAAQAAAAAAAAD//wgAAQAAAAAAAAD//wkAAQAAAAAAAAD//woAAQAAAAAAAAD//wsAAQAAAAAAAAD//wwAAQAAAAAAAAD//w0AAQAAAAAAAAD//w4AAQAAAAAAAAD//w8AAQAAAAAAAAD//xAAAQAAAAAAAAD//xEAAQAAAAAAAAD//xIAAQAAAAAAAAD//xMAAQAAAAAAAAD//xQAAQAAAAAAAAD//xUAAQAAAAAAAAD//xYAAQAAAAAAAAD//xcAAQAAAAAAAAD//xgAAQAAAAAAAAD//xkAAQAAAAAAAAD/////AQAAAAAAAAAAAP//AQAAAAAAAAABAP//AQAAAAAAAAACAP//AQAAAAAAAAADAP//AQAAAAAAAAAEAP//AQAAAAAAAAAFAP//AQAAAAAAAAAGAP//AQAAAAAAAAAHAP//AQAAAAAAAAAIAP//AQAAAAAAAAAJAP//AQAAAAAAAAAKAP//AQAAAAAAAAALAP//AQAAAAAAAAAMAP//AQAAAAAAAAANAP//AQAAAAAAAAAOAP//AQAAAAAAAAAOAAAAAQAAAAAAAAAOAAEAAQAAAAAAAAAOAAIAAQAAAAAAAAAOAAMAAQAAAAAAAAAOAAQAAQAAAAAAAAAOAAUAAQAAAAAAAAAOAAYAAQAAAAAAAAAOAAcAAQAAAAAAAAAOAAgAAQAAAAAAAAAOAAkAAQAAAAAAAAAOAAoAAQAAAAAAAAAOAAsAAQAAAAAAAAAOAAwAAQAAAAAAAAAOAA0AAQAAAAAAAAAOAA4AAQAAAAAAAAAOAA8AAQAAAAAAAAAOABAAAQAAAAAAAAAOABEAAQAAAAAAAAAOABIAAQAAAAAAAAAOABMAAQAAAAAAAAAOABQAAQAAAAAAAAAOABUAAQAAAAAAAAAOABYAAQAAAAAAAAAOABcAAQAAAAAAAAAOABgAAQAAAAAAAAAOABkAAQAAAAAAAAAAABkAAQAAAAAAAAABABkAAQAAAAAAAAACABkAAQAAAAAAAAADABkAAQAAAAAAAAAEABkAAQAAAAAAAAAFABkAAQAAAAAAAAAGABkAAQAAAAAAAAAHABkAAQAAAAAAAAAIABkAAQAAAAAAAAAJABkAAQAAAAAAAAAKABkAAQAAAAAAAAALABkAAQAAAAAAAAAMABkAAQAAAAAAAAANABkAAQAAAAAAAAANABgAAQAAAAAAAAANABcAAQAAAAAAAAANABYAAQAAAAAAAAANABUAAQAAAAAAAAANABQAAQAAAAAAAAANABMAAQAAAAAAAAANABIAAQAAAAAAAAANABEAAQAAAAAAAAANABAAAQAAAAAAAAANAA8AAQAAAAAAAAANAA4AAQAAAAAAAAANAA0AAQAAAAAAAAANAAwAAQAAAAAAAAANAAsAAQAAAAAAAAANAAoAAQAAAAAAAAANAAkAAQAAAAAAAAANAAgAAQAAAAAAAAANAAcAAQAAAAAAAAANAAYAAQAAAAAAAAANAAUAAQAAAAAAAAANAAQAAQAAAAAAAAANAAMAAQAAAAAAAAANAAIAAQAAAAAAAAANAAEAAQAAAAAAAAANAAAAAQAAAAAAAAA=")
-tile_set = SubResource("TileSet_pkl07")
+position = Vector2(10, 40)
+tile_map_data = PackedByteArray("AAD/////AQABAAAAAAD//wAAAQABAAAAAAD//wEAAQABAAAAAAD//wIAAQABAAAAAAD//wMAAQABAAAAAAD//wQAAQABAAAAAAD//wUAAQABAAAAAAD//wYAAQABAAAAAAD//wcAAQABAAAAAAD//wgAAQABAAAAAAD//wkAAQABAAAAAAD//woAAQABAAAAAAD//wsAAQABAAAAAAD//wwAAQABAAAAAAAAAP//AQABAAAAAAAAAAwAAQABAAAAAAABAP//AQABAAAAAAABAAwAAQABAAAAAAACAP//AQABAAAAAAACAAwAAQABAAAAAAADAP//AQABAAAAAAADAAwAAQABAAAAAAAEAP//AQABAAAAAAAEAAwAAQABAAAAAAAFAP//AQABAAAAAAAFAAwAAQABAAAAAAAGAP//AQABAAAAAAAGAAwAAQABAAAAAAAHAP//AQABAAAAAAAHAAAAAQABAAAAAAAHAAEAAQABAAAAAAAHAAIAAQABAAAAAAAHAAMAAQABAAAAAAAHAAQAAQABAAAAAAAHAAUAAQABAAAAAAAHAAYAAQABAAAAAAAHAAcAAQABAAAAAAAHAAgAAQABAAAAAAAHAAkAAQABAAAAAAAHAAoAAQABAAAAAAAHAAsAAQABAAAAAAAHAAwAAQABAAAAAAA=")
+tile_set = SubResource("TileSet_lm2be")
 script = ExtResource("2_vv7j8")
 
-[node name="player_maze" type="Node2D" parent="TileMapLayer" unique_id=1954014568]
-position = Vector2(22, 22)
+[node name="player_maze" type="CharacterBody2D" parent="TileMapLayer" unique_id=1662967699]
+position = Vector2(25, 25)
 script = ExtResource("3_ck6uk")
 
 [node name="Sprite2D" type="Sprite2D" parent="TileMapLayer/player_maze" unique_id=773609920]
-scale = Vector2(0.27734375, 0.27734375)
+position = Vector2(25, 33)
+scale = Vector2(0.554, 0.554)
 texture = ExtResource("4_x1707")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TileMapLayer/player_maze" unique_id=740838684]
+position = Vector2(31.5, 28)
+shape = SubResource("RectangleShape2D_ck6uk")
+
+[node name="Label" type="Label" parent="TileMapLayer" unique_id=192194055]
+offset_left = 1.0
+offset_top = -42.0
+offset_right = 41.0
+offset_bottom = 3.0
+theme_override_font_sizes/font_size = 32
+
+[node name="Timer" type="Timer" parent="TileMapLayer" unique_id=1358940761]
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1500678117]
+position = Vector2(664, 1088)
+
+[node name="BallSprite" type="Sprite2D" parent="Area2D" unique_id=115037759]
+scale = Vector2(0.14062499, 0.13281251)
+texture = ExtResource("5_x1707")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1730039316]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_knjha")
+
+[connection signal="timeout" from="TileMapLayer/Timer" to="TileMapLayer" method="_on_timer_timeout"]
+[connection signal="body_entered" from="Area2D" to="TileMapLayer/player_maze" method="_on_area_2d_body_entered"]

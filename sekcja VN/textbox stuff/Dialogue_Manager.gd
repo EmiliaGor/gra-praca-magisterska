@@ -19,12 +19,12 @@ func load_dialogue_file(path: String):
 	else:
 		push_error("Could not load dialogue file at: " + path)
 
-func get_dialogue(npc_name: String, stage: String) -> Array:
+func get_dialogue(sekcja: String, scena: String) -> Array:
 	# Returns the dialogue lines for a given NPC and story stage (chapter).
-	if npc_name in dialogue_data:
-		var npc_dialogue = dialogue_data[npc_name]
-		if stage in npc_dialogue:
-			print("Loaded dialogue for", npc_name, "stage", stage)
-			return npc_dialogue[stage]
-	print("No dialogue found for", npc_name, "stage", stage)
+	if sekcja in dialogue_data:
+		var npc_dialogue = dialogue_data[sekcja]
+		if scena in npc_dialogue:
+			print("Loaded dialogue for", sekcja, "stage", scena)
+			return npc_dialogue[scena]
+	print("No dialogue found for", sekcja, "stage", scena)
 	return []

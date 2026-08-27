@@ -5,9 +5,10 @@ var quiz_data = {}
 var button_positions
 var answer_button_scene := preload("res://sekcja trening/answer_button.tscn")
 var button_size_x #if changes in answer_button.tscn it has to be manutally changed here
-
+var button_list := []
 const SCENE_PATH := "res://sekcja VN/mentorka.tscn"
-
+const SCENE_PATH_CHALLANGE := "res://wyzwanie.tscn"
+var timer := Timer.new()
 
 #inicjowanie answer_button z losowymi odpowiedziami
 # Called when the node enters the scene tree for the first time.
@@ -25,6 +26,8 @@ Vector2(get_window().size.x/2 +10, get_window().size.y/2)
 	load_quiz_file("res://sekcja trening/pytania.json")
 	var question_dict = get_a_question()
 	find_child("question_text").text = question_dict.keys()[0]
+	if train_globals.challange_mode:
+		find_child("question_text").text = "Pytanie ratunkowe!\n" +find_child("question_text").text
 	var answers = question_dict.values()
 	var answers_dic = answers[0] #this makes it a dictionary
 	var count = 0
@@ -61,31 +64,32 @@ func load_quiz_file(path: String):
 func intantiete_button(position: Vector2, answer_text: String, answer_is_correct: bool):
 	var button = answer_button_scene.instantiate()
 	add_child(button)
+	button_list.push_back(button)
 	button.position = position
 	button.answered.connect(_tapped_answer_handler)
 	button.text = answer_text
 	button.set_meta("is_correct",answer_is_correct )
 	
-	
 func _tapped_answer_handler(is_correct: bool):
 	if(is_correct):
 		train_globals.precyzja+=5
+		train_globals.szybkosc+=5
 	else:
 		train_globals.precyzja+=1
+		train_globals.szybkosc+=1
+	for but in button_list:
+		but.disabled = true
+	await get_tree().create_timer(2.0).timeout
 	train_globals.energy -= 1
 	#print("xpxle")
-	if(train_globals.energy <=0): #training ended
+	if(train_globals.energy <=0 or train_globals.challange_mode): #training ended
 		train_globals.energy = train_globals.max_energy 
+		if (train_globals.repeats % 3 == 0 and train_globals.repeats>0) or train_globals.challange_mode:
+			get_tree().change_scene_to_file(SCENE_PATH_CHALLANGE)
 		if(!train_globals.text_list.is_empty()): #moves to next segment of the story
 			var scene: PackedScene = load(SCENE_PATH)
 			var instance: Node = scene.instantiate()
-			#var data = train_globals.text_list.pop_front()
-			#print(data[0])
-			#instance.get_child(0).set_meta("Segment",data[0])
-			#instance.get_child(0).set_meta("Part",data[1])
-			#instance.get_child(0).refresh()
 			add_sibling(instance)
-			#get_tree().change_scene_to_node(instance)
 			queue_free()
 			print("the end")
 	else:

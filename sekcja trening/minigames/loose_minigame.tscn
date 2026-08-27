@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://ckxghmqlej8cv"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cr677"]
+
+[node name="loose_minigame" type="Node2D" unique_id=310058502]
+
+[node name="Panel" type="Panel" parent="." unique_id=871106662]
+modulate = Color(0.964001, 0.34230348, 7.70092e-07, 1)
+offset_right = 723.0
+offset_bottom = 1368.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_cr677")
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="." unique_id=873598403]
+offset_left = 158.0
+offset_top = 670.0
+offset_right = 533.0
+offset_bottom = 758.0
+theme_override_font_sizes/font_size = 64
+text = "PRZEGRANA"
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
