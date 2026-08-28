@@ -21,7 +21,7 @@ tile_size = Vector2i(100, 100)
 sources/1 = SubResource("TileSetAtlasSource_knjha")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ck6uk"]
-size = Vector2(83, 76)
+size = Vector2(70, 70)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_knjha"]
 size = Vector2(34, 29)
@@ -29,22 +29,20 @@ size = Vector2(34, 29)
 [node name="maze minigame" type="Node2D" unique_id=1975211117]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=600582633]
-position = Vector2(10, 40)
+position = Vector2(10, 90)
 tile_map_data = PackedByteArray("AAD/////AQABAAAAAAD//wAAAQABAAAAAAD//wEAAQABAAAAAAD//wIAAQABAAAAAAD//wMAAQABAAAAAAD//wQAAQABAAAAAAD//wUAAQABAAAAAAD//wYAAQABAAAAAAD//wcAAQABAAAAAAD//wgAAQABAAAAAAD//wkAAQABAAAAAAD//woAAQABAAAAAAD//wsAAQABAAAAAAD//wwAAQABAAAAAAAAAP//AQABAAAAAAAAAAwAAQABAAAAAAABAP//AQABAAAAAAABAAwAAQABAAAAAAACAP//AQABAAAAAAACAAwAAQABAAAAAAADAP//AQABAAAAAAADAAwAAQABAAAAAAAEAP//AQABAAAAAAAEAAwAAQABAAAAAAAFAP//AQABAAAAAAAFAAwAAQABAAAAAAAGAP//AQABAAAAAAAGAAwAAQABAAAAAAAHAP//AQABAAAAAAAHAAAAAQABAAAAAAAHAAEAAQABAAAAAAAHAAIAAQABAAAAAAAHAAMAAQABAAAAAAAHAAQAAQABAAAAAAAHAAUAAQABAAAAAAAHAAYAAQABAAAAAAAHAAcAAQABAAAAAAAHAAgAAQABAAAAAAAHAAkAAQABAAAAAAAHAAoAAQABAAAAAAAHAAsAAQABAAAAAAAHAAwAAQABAAAAAAA=")
 tile_set = SubResource("TileSet_lm2be")
 script = ExtResource("2_vv7j8")
 
 [node name="player_maze" type="CharacterBody2D" parent="TileMapLayer" unique_id=1662967699]
-position = Vector2(25, 25)
+position = Vector2(50, 50)
 script = ExtResource("3_ck6uk")
 
 [node name="Sprite2D" type="Sprite2D" parent="TileMapLayer/player_maze" unique_id=773609920]
-position = Vector2(25, 33)
 scale = Vector2(0.554, 0.554)
 texture = ExtResource("4_x1707")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TileMapLayer/player_maze" unique_id=740838684]
-position = Vector2(31.5, 28)
 shape = SubResource("RectangleShape2D_ck6uk")
 
 [node name="Label" type="Label" parent="TileMapLayer" unique_id=192194055]
@@ -57,7 +55,8 @@ theme_override_font_sizes/font_size = 32
 [node name="Timer" type="Timer" parent="TileMapLayer" unique_id=1358940761]
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1500678117]
-position = Vector2(664, 1088)
+position = Vector2(655, 1140)
+scale = Vector2(2.5, 2.5)
 
 [node name="BallSprite" type="Sprite2D" parent="Area2D" unique_id=115037759]
 scale = Vector2(0.14062499, 0.13281251)

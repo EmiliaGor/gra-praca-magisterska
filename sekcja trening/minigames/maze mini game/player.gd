@@ -5,7 +5,7 @@ var swipe_length = 50
 var start_pos: Vector2
 var current_pos: Vector2
 var is_swiping = false
-var swipe_treshold =10
+var swipe_treshold =50
 var direction: String
 var move_speed = 5000
 var tween: Tween
@@ -138,18 +138,18 @@ func swipe_detection():
 			current_pos= get_global_mouse_position()
 			if(start_pos.distance_to(current_pos)>=swipe_length):
 				if(abs(start_pos.y-current_pos.y)<=swipe_treshold):
-					if start_pos.y-current_pos.y<0:
+					if start_pos.x-current_pos.x<0:
 						print("right swipe")
 						direction = "right"
-					elif start_pos.y-current_pos.y>0  :
+					elif start_pos.x-current_pos.x>0  :
 						print("left swipe")
 						direction = "left"
 					is_swiping = false
 				elif(abs(start_pos.x-current_pos.x)<=swipe_treshold):
-					if start_pos.x-current_pos.x<0:
+					if start_pos.y-current_pos.y>0:
 						print("up swipe")
 						direction = "up"
-					elif start_pos.x-current_pos.x>0  :
+					elif start_pos.y-current_pos.y<0  :
 						print("down swipe")
 						direction = "down"
 					is_swiping = false
