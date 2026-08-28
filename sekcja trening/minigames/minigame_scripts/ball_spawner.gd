@@ -16,12 +16,13 @@ func _ready():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	label.text = "Pozostałe strzały: " + str(number_of_shots)
-	if number_of_shots <= 0:
+	if number_of_shots < 0:
 		print("przegrana")
-		train_globals.precyzja +=2 #punkty za wygraną
 		var tree = get_tree()
 		get_parent().add_child(loose_scene.instantiate())
 		await get_tree().create_timer(2.0).timeout
+		train_globals.precyzja +=2 #punkty za przegraną
+
 		tree.call_deferred("change_scene_to_file", "res://sekcja trening/quiz.tscn")
 		call_deferred("queue_free")
 	
