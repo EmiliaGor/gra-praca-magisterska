@@ -11,16 +11,11 @@ func _process(delta):
 
 
 func _on_body_entered(body):
-	#print(body.name)
 	if(body.name.begins_with("brick")): #there probably is better way to do this but this works
 		body.hp -= 1
 		if body.hp <= 0:
 			body.destructor()
-			print("aaaa")
-	
-	
-
-
+			
 func _on_timer_timeout():
 	print("gravity increased")
 	gravity_scale+=0.1

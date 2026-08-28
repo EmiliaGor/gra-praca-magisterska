@@ -17,7 +17,7 @@ func _ready() -> void:
 	loose_flag = false
 	play_selected_video(selected_video)
 
-func play_selected_video(index: int) -> void:
+func play_selected_video(index: int):
 	#train_globals.szybkosc = 18
 	if train_globals.szybkosc + train_globals.precyzja>40:
 		if train_globals.szybkosc>=train_globals.precyzja:
@@ -34,8 +34,6 @@ func play_selected_video(index: int) -> void:
 		else:
 			video_player.stream = video_1
 			video_player.play()
-
-
 
 
 func _on_video_stream_player_finished():

@@ -4,7 +4,7 @@ var quiz_data = {}
 var button_positions
 var answer_button_scene := preload("res://sekcja trening/answer_button.tscn")
 var button_size_x #if changes in answer_button.tscn it has to be manutally changed here
-var button_list := []
+var button_list := []	
 const SCENE_PATH := "res://sekcja VN/mentorka.tscn"
 const SCENE_PATH_CHALLANGE := "res://wyzwanie.tscn"
 var timer := Timer.new()
@@ -19,7 +19,6 @@ func _ready():
 	update_button_positions()
 	#signal for when window resizes
 	get_window().size_changed.connect(_on_window_resized)
-
 	load_quiz_file("res://sekcja trening/pytania.json")
 	var question_dict = get_a_question()
 	find_child("question_text").text = question_dict.keys()[0]

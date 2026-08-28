@@ -29,88 +29,23 @@ func _process(delta):
 	var target_tile: Vector2i
 	target_tile.x = round(Vector2.UP.rotated(rotation).x) + current_tile.x
 	target_tile.y = round(Vector2.UP.rotated(rotation).y) + current_tile.y
-	#_check_swipe()
+
 	if direction != "stop":
-		#print(position)
 		if direction == "right":
-			#var cell = tile_map.local_to_map(self.position)
-			#var neighbor = tile_map.get_neighbor_cell(cell, TileSet.CELL_NEIGHBOR_RIGHT_SIDE)
 			move_to(find_pos_to_move_to(Vector2i.RIGHT))
-			#
+
 		elif direction == "left":
 			move_to(find_pos_to_move_to(Vector2i.LEFT))
-			#var cell = tile_map.local_to_map(self.position)
-			#var neighbor = tile_map.get_neighbor_cell(cell, TileSet.CELL_NEIGHBOR_LEFT_SIDE)
-			#if tile_map.is_walkable(neighbor):
-				#velocity = Vector2(-move_speed*delta, 0)
-			#else:
-				#
-				#flag = true
-				##stop()
 		elif direction == "up":
 			move_to(find_pos_to_move_to(Vector2i.UP))
-			#var cell = tile_map.local_to_map(self.position)
-			#var neighbor = tile_map.get_neighbor_cell(cell, TileSet.CELL_NEIGHBOR_TOP_SIDE)
-			#if tile_map.is_walkable(neighbor):
-				#velocity = Vector2(0, -move_speed *delta)
-			#else:
-				#
-				#flag = true#stop()
-#
 		elif direction == "down":
 			move_to(find_pos_to_move_to(Vector2i.DOWN))
-			#var cell = tile_map.local_to_map(self.position)
-			#var neighbor = tile_map.get_neighbor_cell(cell, TileSet.CELL_NEIGHBOR_BOTTOM_SIDE)
-			#if tile_map.is_walkable(neighbor):
-				#velocity = Vector2(0, move_speed *delta)
-				##print("aaa")
-				##tile_map.local_to_map(position)
-			#else: 
-				##:
-				#flag = true
-				##stop()
-				
-				
-#
-	#if(abs(position.x - x_cross_number)>=50) :
-		#print(position.x)
-		#print(x_cross_number)
-		#x_cross_number = position.x
-		#if(flag):
-#
-			#stop()
-		#
-			#flag = false
-	#move_and_slide()
-	#print(current_tile)
-	
-func stop():
-	#if((position.x as int % 50 == 25) and (position.y as int % 50 == 25)):
-	print(position)
-	direction = "stop"
-	velocity = Vector2(0,0)
-	
-#func find_pos_to_move_to(dir):#this finds furthest not wall tile in a direction+
-	#var cur_tile = tile_map.local_to_map(position)
-	#var neighbour_tile = tile_map.get_neighbor_cell(cur_tile,dir)
-	#var vect = 0
-	#while(not tile_map.is_wall(neighbour_tile)):
-		#vect += 50
-		#cur_tile = neighbour_tile
-		#neighbour_tile = tile_map.get_neighbor_cell(cur_tile, dir)
-	##print(tile_map.map_to_local(cur_tile))
-	#direction = "stop"
-	#return (position + Vector2(vect - 25, 0 -25))
-	
+			
 	
 func find_pos_to_move_to(dir: Vector2i) -> Vector2:
-	
 	var cur_tile = tile_map.local_to_map(position)
 	var neighbour_tile = cur_tile + dir
 	var steps = 0
-	#print(Vector2(dir))
-	print(position + Vector2(dir) * (steps * TILE_SIZE) - Vector2(TILE_SIZE/2, TILE_SIZE/2))
-
 	while not tile_map.is_wall(neighbour_tile):
 		steps += 1
 		cur_tile = neighbour_tile
@@ -120,41 +55,13 @@ func find_pos_to_move_to(dir: Vector2i) -> Vector2:
 	return  Vector2(dir) * (steps * TILE_SIZE)
 
 func move_to(target_position: Vector2) -> void:
-	print(target_position)
+	#print(target_position)
 	if tween:
 		tween.kill()
 	tween = create_tween()
 	tween.set_ease(move_ease)
 	tween.tween_property(self, "position", target_position, move_duration).as_relative()
 
-	
-#func swipe_detection():
-	#if(Input.is_action_just_pressed("mouse button")):
-		#if (not is_swiping):
-			#is_swiping = true
-			#start_pos = get_global_mouse_position()
-	#if(Input.is_action_pressed("mouse button")):
-		#if is_swiping:
-			#current_pos= get_global_mouse_position()
-			#if(start_pos.distance_to(current_pos)>=swipe_length):
-				#if(abs(start_pos.y-current_pos.y)<=swipe_treshold):
-					#if start_pos.x-current_pos.x<0:
-						#print("right swipe")
-						#direction = "right"
-					#elif start_pos.x-current_pos.x>0  :
-						#print("left swipe")
-						#direction = "left"
-					#is_swiping = false
-				#elif(abs(start_pos.x-current_pos.x)<=swipe_treshold):
-					#if start_pos.y-current_pos.y>0:
-						#print("up swipe")
-						#direction = "up"
-					#elif start_pos.y-current_pos.y<0  :
-						#print("down swipe")
-						#direction = "down"
-					#is_swiping = false
-	#else:
-		#is_swiping = false
 
 func _input(event): #where the movement magic happens
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
@@ -189,7 +96,6 @@ func _check_swipe(): #so we don't have to repeat code
 			elif start_pos.x - current_pos.x > 0:
 				print("left swipe")
 				direction = "left"
-			is_swiping = false
 		elif abs(start_pos.x - current_pos.x) <= swipe_treshold:
 			if start_pos.y - current_pos.y > 0:
 				print("up swipe")
@@ -197,7 +103,7 @@ func _check_swipe(): #so we don't have to repeat code
 			elif start_pos.y - current_pos.y < 0:
 				print("down swipe")
 				direction = "down"
-			is_swiping = false
+		is_swiping = false
 
 func _on_area_2d_body_entered(body):
 	train_globals.szybkosc += 10
@@ -206,3 +112,31 @@ func _on_area_2d_body_entered(body):
 	await get_tree().create_timer(2.0).timeout
 	tree.call_deferred("change_scene_to_file", "res://sekcja trening/quiz.tscn")
 	call_deferred("queue_free")
+	
+#func swipe_detection():
+	#if(Input.is_action_just_pressed("mouse button")):
+		#if (not is_swiping):
+			#is_swiping = true
+			#start_pos = get_global_mouse_position()
+	#if(Input.is_action_pressed("mouse button")):
+		#if is_swiping:
+			#current_pos= get_global_mouse_position()
+			#if(start_pos.distance_to(current_pos)>=swipe_length):
+				#if(abs(start_pos.y-current_pos.y)<=swipe_treshold):
+					#if start_pos.x-current_pos.x<0:
+						#print("right swipe")
+						#direction = "right"
+					#elif start_pos.x-current_pos.x>0  :
+						#print("left swipe")
+						#direction = "left"
+					#is_swiping = false
+				#elif(abs(start_pos.x-current_pos.x)<=swipe_treshold):
+					#if start_pos.y-current_pos.y>0:
+						#print("up swipe")
+						#direction = "up"
+					#elif start_pos.y-current_pos.y<0  :
+						#print("down swipe")
+						#direction = "down"
+					#is_swiping = false
+	#else:
+		#is_swiping = false
