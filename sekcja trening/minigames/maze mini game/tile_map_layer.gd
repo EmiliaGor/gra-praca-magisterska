@@ -83,7 +83,6 @@ func dfs(start: Vector2i):
 						#chance_of_no_loop = randi_range(1, 5)
 					if will_be_converted_to_wall(new_pos): #and chance_of_no_loop == 1:
 						place_wall(new_pos)
-						print("aaaa")
 					else:
 						found_new_path = true
 						fringe.append(new_pos)

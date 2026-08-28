@@ -29,7 +29,7 @@ func _process(delta):
 	var target_tile: Vector2i
 	target_tile.x = round(Vector2.UP.rotated(rotation).x) + current_tile.x
 	target_tile.y = round(Vector2.UP.rotated(rotation).y) + current_tile.y
-	swipe_detection()
+	#_check_swipe()
 	if direction != "stop":
 		#print(position)
 		if direction == "right":
@@ -128,34 +128,76 @@ func move_to(target_position: Vector2) -> void:
 	tween.tween_property(self, "position", target_position, move_duration).as_relative()
 
 	
-func swipe_detection():
-	if(Input.is_action_just_pressed("mouse button")):
-		if (not is_swiping):
-			is_swiping = true
-			start_pos = get_global_mouse_position()
-	if(Input.is_action_pressed("mouse button")):
-		if is_swiping:
-			current_pos= get_global_mouse_position()
-			if(start_pos.distance_to(current_pos)>=swipe_length):
-				if(abs(start_pos.y-current_pos.y)<=swipe_treshold):
-					if start_pos.x-current_pos.x<0:
-						print("right swipe")
-						direction = "right"
-					elif start_pos.x-current_pos.x>0  :
-						print("left swipe")
-						direction = "left"
-					is_swiping = false
-				elif(abs(start_pos.x-current_pos.x)<=swipe_treshold):
-					if start_pos.y-current_pos.y>0:
-						print("up swipe")
-						direction = "up"
-					elif start_pos.y-current_pos.y<0  :
-						print("down swipe")
-						direction = "down"
-					is_swiping = false
-	else:
-		is_swiping = false
+#func swipe_detection():
+	#if(Input.is_action_just_pressed("mouse button")):
+		#if (not is_swiping):
+			#is_swiping = true
+			#start_pos = get_global_mouse_position()
+	#if(Input.is_action_pressed("mouse button")):
+		#if is_swiping:
+			#current_pos= get_global_mouse_position()
+			#if(start_pos.distance_to(current_pos)>=swipe_length):
+				#if(abs(start_pos.y-current_pos.y)<=swipe_treshold):
+					#if start_pos.x-current_pos.x<0:
+						#print("right swipe")
+						#direction = "right"
+					#elif start_pos.x-current_pos.x>0  :
+						#print("left swipe")
+						#direction = "left"
+					#is_swiping = false
+				#elif(abs(start_pos.x-current_pos.x)<=swipe_treshold):
+					#if start_pos.y-current_pos.y>0:
+						#print("up swipe")
+						#direction = "up"
+					#elif start_pos.y-current_pos.y<0  :
+						#print("down swipe")
+						#direction = "down"
+					#is_swiping = false
+	#else:
+		#is_swiping = false
 
+func _input(event): #where the movement magic happens
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		if event.pressed:
+			_start_swipe(event.position)
+		else:
+			is_swiping = false
+	elif event is InputEventScreenTouch:
+		if event.pressed:
+			_start_swipe(event.position)
+		else:
+			is_swiping = false
+	elif event is InputEventMouseMotion and is_swiping:
+		current_pos = event.position
+		_check_swipe()
+	elif event is InputEventScreenDrag and is_swiping:
+		current_pos = event.position
+		_check_swipe()
+
+
+func _start_swipe(pos):
+	is_swiping = true
+	start_pos = pos
+
+
+func _check_swipe(): #so we don't have to repeat code
+	if start_pos.distance_to(current_pos) >= swipe_length:
+		if abs(start_pos.y - current_pos.y) <= swipe_treshold:
+			if start_pos.x - current_pos.x < 0:
+				print("right swipe")
+				direction = "right"
+			elif start_pos.x - current_pos.x > 0:
+				print("left swipe")
+				direction = "left"
+			is_swiping = false
+		elif abs(start_pos.x - current_pos.x) <= swipe_treshold:
+			if start_pos.y - current_pos.y > 0:
+				print("up swipe")
+				direction = "up"
+			elif start_pos.y - current_pos.y < 0:
+				print("down swipe")
+				direction = "down"
+			is_swiping = false
 
 func _on_area_2d_body_entered(body):
 	train_globals.szybkosc += 10
