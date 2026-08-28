@@ -78,11 +78,12 @@ func dfs(start: Vector2i):
 			for pos in adj4:
 				var new_pos = current + pos
 				if new_pos not in seen and can_move_to(new_pos):
-					var chance_of_no_loop = randi_range(1, 1)
-					if allow_loops:
-						chance_of_no_loop = randi_range(1, 5)
-					if will_be_converted_to_wall(new_pos) and chance_of_no_loop == 1:
+					#var chance_of_no_loop = randi_range(1, 1)
+					#if allow_loops:
+						#chance_of_no_loop = randi_range(1, 5)
+					if will_be_converted_to_wall(new_pos): #and chance_of_no_loop == 1:
 						place_wall(new_pos)
+						print("aaaa")
 					else:
 						found_new_path = true
 						fringe.append(new_pos)

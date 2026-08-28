@@ -32,7 +32,7 @@ texture = ExtResource("2_ikxif")
 [node name="speed" parent="CanvasLayer" unique_id=765545647 instance=ExtResource("1_a35l5")]
 position = Vector2(536, 1120)
 scale = Vector2(3.15, 6.475)
-path = "res://minigames/train_speed.tscn"
+path = "res://sekcja trening/minigames/maze mini game/maze_minigame.tscn"
 
 [node name="Button" parent="CanvasLayer/speed" index="0" unique_id=7517479]
 offset_left = -20.0
