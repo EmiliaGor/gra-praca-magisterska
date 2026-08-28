@@ -19,7 +19,7 @@ var timer := Timer.new()
 
 func _ready():
 	add_child(timer)
-	timer.wait_time = 2.0
+	timer.wait_time = 1.0
 	timer.one_shot = true
 	timer.timeout.connect(func(): find_child("Button").visible = true)
 	if(!train_globals.text_list.is_empty()):
