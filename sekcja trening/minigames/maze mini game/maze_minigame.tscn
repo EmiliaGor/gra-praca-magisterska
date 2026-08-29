@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b0qonok4xssoo" path="res://sekcja trening/minigames/maze mini game/tile_map_layer.gd" id="2_vv7j8"]
 [ext_resource type="Script" uid="uid://cfyx27i2bpbf7" path="res://sekcja trening/minigames/maze mini game/player.gd" id="3_ck6uk"]
-[ext_resource type="Texture2D" uid="uid://cfqtpdqt2wul4" path="res://icon.svg" id="4_x1707"]
+[ext_resource type="Texture2D" uid="uid://cgvv7e053h0wt" path="res://stworek sprite.png" id="3_x1707"]
 [ext_resource type="Texture2D" uid="uid://bhvi3ws60wvrj" path="res://sekcja trening/minigames/ball sprite.png" id="5_x1707"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ck6uk"]
@@ -39,18 +39,18 @@ position = Vector2(50, 50)
 script = ExtResource("3_ck6uk")
 
 [node name="Sprite2D" type="Sprite2D" parent="TileMapLayer/player_maze" unique_id=773609920]
-scale = Vector2(0.554, 0.554)
-texture = ExtResource("4_x1707")
+scale = Vector2(0.069, 0.069)
+texture = ExtResource("3_x1707")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TileMapLayer/player_maze" unique_id=740838684]
 shape = SubResource("RectangleShape2D_ck6uk")
 
 [node name="Label" type="Label" parent="TileMapLayer" unique_id=192194055]
-offset_left = 1.0
-offset_top = -42.0
-offset_right = 41.0
-offset_bottom = 3.0
-theme_override_font_sizes/font_size = 32
+offset_left = -2.0
+offset_top = -86.0
+offset_right = 74.0
+offset_bottom = -19.0
+theme_override_font_sizes/font_size = 48
 
 [node name="Timer" type="Timer" parent="TileMapLayer" unique_id=1358940761]
 

@@ -30,8 +30,8 @@ func _ready():
 		print("nie ma tekstu do wczytania")
 	text_queue = dialogue_manager.get_dialogue(get_meta("segment"), (get_meta("part")))
 	var child = find_child("sprite")
-	child.global_position.y = get_viewport().get_visible_rect().size.y*0.8 - (child.texture.get_height()/2)
-	child.global_position.x = get_viewport().get_visible_rect().size.x / 2
+	#child.global_position.y = get_viewport().get_visible_rect().size.y*0.8 - (child.texture.get_height()/2)
+	#child.global_position.x = get_viewport().get_visible_rect().size.x / 2
 	display_text()
 
 func queue_text(next_text):
@@ -84,6 +84,8 @@ func display_text():
 		var scene_path = text_queue.pop_front()
 		get_tree().change_scene_to_file(scene_path)
 	elif(current_line.begins_with("&end")):
+		if(get_meta("part") in ["idiomy","mimika","kontakt wzrokowy"]):
+			train_globals.question_pool.push_back(get_meta("part"))
 		get_tree().change_scene_to_file("res://sekcja trening/train_menu.tscn")
 		queue_free()
 	else:

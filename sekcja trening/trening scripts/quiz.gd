@@ -15,7 +15,7 @@ var base_button_size: Vector2
 #inicjowanie answer_button z losowymi odpowiedziami
 func _ready():
 	BASE_WINDOW_SIZE = get_viewport().get_visible_rect().size
-	button_size_x = 340.0 / BASE_WINDOW_SIZE.y
+	button_size_x = 350.0 / BASE_WINDOW_SIZE.y
 	update_button_positions()
 	#signal for when window resizes
 	get_window().size_changed.connect(_on_window_resized)

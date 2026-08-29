@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://cwr5na5yexh0l"]
 
 [ext_resource type="PackedScene" uid="uid://clmsynjo4hj64" path="res://sekcja VN/textbox stuff/textbox.tscn" id="1_qnql7"]
-[ext_resource type="Texture2D" uid="uid://r0l3bkldgvje" path="res://sekcja VN/VN_sprites/Telemachus_and_Mentor1.JPG" id="2_cirv8"]
+[ext_resource type="Texture2D" uid="uid://brb4eevhycju" path="res://Esmeralda sprite.png" id="2_c8r8x"]
+[ext_resource type="Texture2D" uid="uid://dbhk0ak7cpb2c" path="res://office_sketch.png" id="3_gtc0b"]
 
 [node name="intro_szkola" type="Node2D" unique_id=874194789]
 
@@ -10,6 +11,15 @@ metadata/segment = "intro_szkola"
 metadata/part = "1"
 
 [node name="sprite" parent="Textbox" index="2" unique_id=1980694096]
-texture = ExtResource("2_cirv8")
+z_index = 0
+position = Vector2(330, 600)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("2_c8r8x")
+
+[node name="OfficeSketch" type="Sprite2D" parent="Textbox" unique_id=626314008]
+z_index = -1
+position = Vector2(370, 630)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("3_gtc0b")
 
 [editable path="Textbox"]

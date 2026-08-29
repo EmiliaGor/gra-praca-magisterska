@@ -2,11 +2,18 @@
 
 [ext_resource type="PackedScene" uid="uid://q7jkvga3geon" path="res://sekcja trening/button.tscn" id="1_a35l5"]
 [ext_resource type="Script" uid="uid://caoijm4vtodb5" path="res://sekcja trening/trening scripts/train_menu.gd" id="1_cm8am"]
-[ext_resource type="Texture2D" uid="uid://cfqtpdqt2wul4" path="res://icon.svg" id="2_ikxif"]
+[ext_resource type="Texture2D" uid="uid://bm1xxowehclec" path="res://target.png" id="3_8kxk7"]
 [ext_resource type="FontFile" uid="uid://vuhsjjko7nc1" path="res://Verdana.ttf" id="3_cm8am"]
 [ext_resource type="Script" uid="uid://coosqk2es46xl" path="res://sekcja trening/trening scripts/stat_display.gd" id="3_fu5al"]
 [ext_resource type="FontFile" uid="uid://brwmn0f80a2vc" path="res://arial.ttf" id="4_cm8am"]
+[ext_resource type="Texture2D" uid="uid://cxekbg33umkm3" path="res://speed.png" id="4_kmile"]
 [ext_resource type="Script" uid="uid://efsj6st21nqd" path="res://sekcja trening/trening scripts/energy_display.gd" id="4_ljdot"]
+[ext_resource type="Texture2D" uid="uid://c1aai2npdsrgm" path="res://lightning.png" id="5_tjfaa"]
+[ext_resource type="Texture2D" uid="uid://cgvv7e053h0wt" path="res://stworek sprite.png" id="8_0decu"]
+[ext_resource type="Texture2D" uid="uid://c8h8xu4q4re5" path="res://polana_finished_v2.png" id="11_kmile"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o5aok"]
+bg_color = Color(0.25490198, 0.54509807, 0.5764706, 1)
 
 [node name="menu" type="Node2D" unique_id=785500823]
 script = ExtResource("1_cm8am")
@@ -14,11 +21,12 @@ script = ExtResource("1_cm8am")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=510282661]
 
 [node name="precyzja" parent="CanvasLayer" unique_id=2006746977 instance=ExtResource("1_a35l5")]
-position = Vector2(200, 1120)
+position = Vector2(200, 1150)
 scale = Vector2(4.23, 7.875)
 path = "res://sekcja trening/minigames/train_precyzja.tscn"
 
 [node name="Button" parent="CanvasLayer/precyzja" index="0" unique_id=7517479]
+modulate = Color(1, 1, 1, 0)
 offset_left = -14.893618
 offset_top = -7.8730183
 offset_right = 15.130024
@@ -26,32 +34,35 @@ offset_bottom = 8.126982
 metadata/_edit_use_anchors_ = true
 
 [node name="Icon2" type="Sprite2D" parent="CanvasLayer/precyzja" unique_id=123177513]
-scale = Vector2(0.23640662, 0.12698413)
-texture = ExtResource("2_ikxif")
+position = Vector2(-2.861023e-06, -1.4305115e-06)
+scale = Vector2(0.008053112, 0.004429212)
+texture = ExtResource("3_8kxk7")
 
 [node name="speed" parent="CanvasLayer" unique_id=765545647 instance=ExtResource("1_a35l5")]
-position = Vector2(536, 1120)
+position = Vector2(536, 1150)
 scale = Vector2(3.15, 6.475)
 path = "res://sekcja trening/minigames/maze mini game/maze_minigame.tscn"
 
 [node name="Button" parent="CanvasLayer/speed" index="0" unique_id=7517479]
+modulate = Color(1, 1, 1, 0)
 offset_left = -20.0
 offset_top = -9.575287
 offset_right = 20.31746
 offset_bottom = 9.729736
 
 [node name="Icon3" type="Sprite2D" parent="CanvasLayer/speed" unique_id=1624119534]
-scale = Vector2(0.3174603, 0.15444016)
-texture = ExtResource("2_ikxif")
+position = Vector2(0.6349373, 0)
+scale = Vector2(0.00851345, 0.00851345)
+texture = ExtResource("4_kmile")
 
-[node name="Node2D" type="Node2D" parent="CanvasLayer" unique_id=976780534]
+[node name="Energia" type="Node2D" parent="CanvasLayer" unique_id=976780534]
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Node2D" unique_id=292777261]
-position = Vector2(73, 90.00001)
-scale = Vector2(0.328125, 0.515625)
-texture = ExtResource("2_ikxif")
+[node name="błyskawica" type="Sprite2D" parent="CanvasLayer/Energia" unique_id=292777261]
+position = Vector2(76.00001, 96.99999)
+scale = Vector2(0.041500002, 0.041500002)
+texture = ExtResource("5_tjfaa")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/Node2D" unique_id=1189244613]
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/Energia" unique_id=1189244613]
 offset_left = 113.0
 offset_top = 69.0
 offset_right = 217.0
@@ -63,9 +74,9 @@ script = ExtResource("4_ljdot")
 metadata/_edit_use_anchors_ = true
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=1503454077]
-position = Vector2(365, 534)
-scale = Vector2(1.6328125, 2.9609375)
-texture = ExtResource("2_ikxif")
+position = Vector2(357, 693)
+scale = Vector2(0.58, 0.58)
+texture = ExtResource("8_0decu")
 
 [node name="precyzja_stat" type="Node2D" parent="." unique_id=825324977]
 position = Vector2(541, 48)
@@ -73,9 +84,9 @@ script = ExtResource("3_fu5al")
 kind = 1
 
 [node name="Sprite2D" type="Sprite2D" parent="precyzja_stat" unique_id=1718683116]
-position = Vector2(3.5, 7.5000033)
-scale = Vector2(1.5703125, 0.3984375)
-texture = ExtResource("2_ikxif")
+position = Vector2(58.000008, 10)
+scale = Vector2(0.02338338, 0.023383379)
+texture = ExtResource("3_8kxk7")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="precyzja_stat" unique_id=248239915]
 offset_left = 112.0
@@ -93,19 +104,33 @@ script = ExtResource("3_fu5al")
 kind = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="szybkość_stat" unique_id=1610555229]
-position = Vector2(3.5, 7.5000033)
-scale = Vector2(1.5703125, 0.3984375)
-texture = ExtResource("2_ikxif")
+position = Vector2(51.999992, 30.999994)
+scale = Vector2(0.022671, 0.027660912)
+texture = ExtResource("4_kmile")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="szybkość_stat" unique_id=988578328]
-offset_left = 112.0
-offset_top = -9.0
-offset_right = 230.0
-offset_bottom = 27.0
+offset_left = 122.0
+offset_top = 12.0
+offset_right = 240.0
+offset_bottom = 48.0
 theme_override_fonts/normal_font = ExtResource("4_cm8am")
 theme_override_font_sizes/normal_font_size = 32
 text = "0"
 metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="." unique_id=1120575496]
+z_index = -1
+offset_left = 2500.0
+offset_top = 505.0
+offset_right = 3299.0
+offset_bottom = 1843.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_o5aok")
+
+[node name="PolanaFinishedV2" type="Sprite2D" parent="." unique_id=234753818]
+z_index = -1
+position = Vector2(342, 643.00006)
+scale = Vector2(0.53582126, 0.53582126)
+texture = ExtResource("11_kmile")
 
 [editable path="CanvasLayer/precyzja"]
 [editable path="CanvasLayer/speed"]

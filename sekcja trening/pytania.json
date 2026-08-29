@@ -1,16 +1,30 @@
 {
 	"intro": {
-		"Jak można nazywać osoby bez autyzmu": {
+		"Jak można nazywać osoby bez autyzmu?": {
 			"Osoby neurotypowe": "1",
 			"Osoby z ASD": "0",
 			"Normalni": "0",
 			"Inni": "0"
 		},
-		"pyt1": {
-			"2odp1": "0",
-			"2odp2": "0",
-			"2odp3": "1",
-			"2odp4": "0"
+		"Co często sprawia trundość osobom z ASD?": {
+			"Spanie": "0",
+			"Oddychanie": "0",
+			"Komuniakcja z innymi ludźmi": "1",
+			"Picie": "0"
+		},
+	},
+	"idiomy": {
+		"Co warto rozważyć, gdy nie rozumiesz dziwnego zwrotu?": {
+			"Zapytanie rozmówcy, co miał na myśli": "1",
+			"Popłakanie się": "0",
+			"Rezygnację z rozmowy": "0",
+			"Obrażenie się": "0"
+		},
+		"Dlaczego najczęściej ludzie używają słów nie zgodnie z ich typowym znaczeniem?": {
+			"Używają wyrażenia niedosłownego": "1",
+			"Chcą zrobić Ci na złość": "0",
+			"Nie robią tak": "0",
+			"Chcą wprowadzić innych w bład": "0"
 		}
 	}
 }

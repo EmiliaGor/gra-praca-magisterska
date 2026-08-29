@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c4wnmnebcp0qh"]
 
 [ext_resource type="Script" uid="uid://bioa2xtphahem" path="res://sekcja trening/minigames/minigame_scripts/ball_spawner.gd" id="1_2ll3t"]
-[ext_resource type="Texture2D" uid="uid://cfqtpdqt2wul4" path="res://icon.svg" id="2_3exxb"]
+[ext_resource type="Texture2D" uid="uid://cgvv7e053h0wt" path="res://stworek sprite.png" id="2_2ll3t"]
 [ext_resource type="PackedScene" uid="uid://cm3m20msa1slj" path="res://sekcja trening/minigames/brick.tscn" id="3_jic82"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_gf8hn"]
@@ -21,6 +21,9 @@ bounce = 1.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_un8ba"]
 size = Vector2(772, 58)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2ll3t"]
+bg_color = Color(0.23519997, 0.42, 0.21839999, 1)
 
 [node name="train_precyzja" type="Node2D" unique_id=794721442]
 
@@ -54,8 +57,8 @@ script = ExtResource("1_2ll3t")
 
 [node name="Sprite2D" type="Sprite2D" parent="ball spawner" unique_id=2109335483]
 position = Vector2(-5.0000095, -10.000015)
-scale = Vector2(0.68749976, 0.68749976)
-texture = ExtResource("2_3exxb")
+scale = Vector2(0.207, 0.207)
+texture = ExtResource("2_2ll3t")
 
 [node name="Area2D" type="Area2D" parent="ball spawner" unique_id=1280752627]
 position = Vector2(19, 81)
@@ -84,6 +87,15 @@ position = Vector2(543, 406)
 collision_layer = 3
 collision_mask = 3
 max_contacts_reported = 7
+
+[node name="Panel" type="Panel" parent="." unique_id=227275529]
+z_index = -1
+offset_left = -105.0
+offset_top = -55.0
+offset_right = 794.0
+offset_bottom = 1289.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2ll3t")
 
 [connection signal="body_entered" from="ball spawner/Area2D" to="ball spawner" method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="brick" to="ball spawner" method="_on_brick_body_entered"]

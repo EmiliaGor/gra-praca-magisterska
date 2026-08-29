@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bdkcpwdjr3dc"]
 
 [ext_resource type="PackedScene" uid="uid://clmsynjo4hj64" path="res://sekcja VN/textbox stuff/textbox.tscn" id="1_s2ta7"]
-[ext_resource type="Texture2D" uid="uid://b5qn3r66asbhw" path="res://sekcja VN/VN_sprites/mama_placeholder.png" id="2_ayt76"]
+[ext_resource type="Texture2D" uid="uid://bpsfa11hqeuts" path="res://sekcja VN/VN_sprites/mom.jpg" id="2_4gwo2"]
 
 [node name="Node2D" type="Node2D" unique_id=1734529346]
 
@@ -10,6 +10,8 @@ metadata/segment = "intro"
 metadata/part = "1"
 
 [node name="sprite" parent="Textbox" index="2" unique_id=1980694096]
-texture = ExtResource("2_ayt76")
+z_index = -1
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("2_4gwo2")
 
 [editable path="Textbox"]
