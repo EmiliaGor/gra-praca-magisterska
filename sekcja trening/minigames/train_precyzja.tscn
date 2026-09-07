@@ -1,8 +1,20 @@
-[gd_scene format=3 uid="uid://c4wnmnebcp0qh"]
+[gd_scene format=4 uid="uid://c4wnmnebcp0qh"]
 
 [ext_resource type="Script" uid="uid://bioa2xtphahem" path="res://sekcja trening/minigames/minigame_scripts/ball_spawner.gd" id="1_2ll3t"]
+[ext_resource type="Texture2D" uid="uid://c6hga4vnjoeb6" path="res://sekcja trening/minigames/brick.png" id="1_3exxb"]
 [ext_resource type="Texture2D" uid="uid://cgvv7e053h0wt" path="res://stworek sprite.png" id="2_2ll3t"]
-[ext_resource type="PackedScene" uid="uid://cm3m20msa1slj" path="res://sekcja trening/minigames/brick.tscn" id="3_jic82"]
+[ext_resource type="Script" uid="uid://d34v5yyu5ykld" path="res://sekcja trening/minigames/brick tiles.gd" id="2_jic82"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6n4jw"]
+texture = ExtResource("1_3exxb")
+texture_region_size = Vector2i(90, 90)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_l13uv"]
+tile_size = Vector2i(90, 90)
+physics_layer_0/collision_layer = 16
+physics_layer_0/collision_mask = 64
+sources/0 = SubResource("TileSetAtlasSource_6n4jw")
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_gf8hn"]
 friction = 0.0
@@ -27,8 +39,15 @@ bg_color = Color(0.23519997, 0.42, 0.21839999, 1)
 
 [node name="train_precyzja" type="Node2D" unique_id=794721442]
 
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=570768253]
+position = Vector2(0, 50)
+tile_map_data = PackedByteArray("AAABAAEAAAAAAAAAAAAFAAEAAAAAAAAAAAAGAAEAAAAAAAAAAAAHAAEAAAAAAAAAAAAHAAIAAAAAAAAAAAAGAAIAAAAAAAAAAAAFAAIAAAAAAAAAAAADAAIAAAAAAAAAAAACAAIAAAAAAAAAAAABAAIAAAAAAAAAAAABAAMAAAAAAAAAAAACAAMAAAAAAAAAAAADAAMAAAAAAAAAAAAFAAMAAAAAAAAAAAAGAAMAAAAAAAAAAAAHAAMAAAAAAAAAAAAHAAQAAAAAAAAAAAAGAAQAAAAAAAAAAAAFAAQAAAAAAAAAAAADAAQAAAAAAAAAAAACAAQAAAAAAAAAAAABAAQAAAAAAAAAAAACAAEAAAAAAAAAAAADAAEAAAAAAAAAAAAEAAEAAAAAAAAAAAAEAAIAAAAAAAAAAAAEAAMAAAAAAAAAAAAEAAQAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_l13uv")
+collision_enabled = false
+script = ExtResource("2_jic82")
+
 [node name="wall1" type="StaticBody2D" parent="." unique_id=1735155058]
-position = Vector2(320, 9)
+position = Vector2(320, 1)
 physics_material_override = SubResource("PhysicsMaterial_gf8hn")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="wall1" unique_id=2025732091]
@@ -36,7 +55,7 @@ rotation = 3.1415927
 shape = SubResource("WorldBoundaryShape2D_6wxp7")
 
 [node name="wall2" type="StaticBody2D" parent="." unique_id=2018085007]
-position = Vector2(9, 633)
+position = Vector2(1, 633)
 physics_material_override = SubResource("PhysicsMaterial_r8ocf")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="wall2" unique_id=1287042417]
@@ -44,7 +63,7 @@ rotation = 1.5707964
 shape = SubResource("WorldBoundaryShape2D_6wxp7")
 
 [node name="wall 3" type="StaticBody2D" parent="." unique_id=207399409]
-position = Vector2(711, 627)
+position = Vector2(719, 627)
 physics_material_override = SubResource("PhysicsMaterial_ehhe5")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="wall 3" unique_id=1731430976]
@@ -70,23 +89,11 @@ position = Vector2(-21, 7)
 shape = SubResource("RectangleShape2D_un8ba")
 
 [node name="Label" type="Label" parent="ball spawner" unique_id=473287594]
-offset_left = -348.0
-offset_top = -1114.0
-offset_right = -91.0
-offset_bottom = -1047.0
+offset_left = -371.0
+offset_top = -1139.0
+offset_right = -114.0
+offset_bottom = -1072.0
 theme_override_font_sizes/font_size = 32
-
-[node name="brick" parent="." unique_id=1731662895 instance=ExtResource("3_jic82")]
-position = Vector2(217, 402)
-collision_layer = 3
-collision_mask = 3
-max_contacts_reported = 7
-
-[node name="brick2" parent="." unique_id=298418084 instance=ExtResource("3_jic82")]
-position = Vector2(543, 406)
-collision_layer = 3
-collision_mask = 3
-max_contacts_reported = 7
 
 [node name="Panel" type="Panel" parent="." unique_id=227275529]
 z_index = -1
@@ -98,4 +105,3 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_2ll3t")
 
 [connection signal="body_entered" from="ball spawner/Area2D" to="ball spawner" method="_on_area_2d_body_entered"]
-[connection signal="body_entered" from="brick" to="ball spawner" method="_on_brick_body_entered"]

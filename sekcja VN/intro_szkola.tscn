@@ -13,7 +13,6 @@ metadata/part = "1"
 [node name="sprite" parent="Textbox" index="2" unique_id=1980694096]
 z_index = 0
 position = Vector2(330, 600)
-scale = Vector2(0.6, 0.6)
 texture = ExtResource("2_c8r8x")
 
 [node name="OfficeSketch" type="Sprite2D" parent="Textbox" unique_id=626314008]

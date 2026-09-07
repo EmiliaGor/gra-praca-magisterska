@@ -12,9 +12,6 @@
 [ext_resource type="Texture2D" uid="uid://cgvv7e053h0wt" path="res://stworek sprite.png" id="8_0decu"]
 [ext_resource type="Texture2D" uid="uid://c8h8xu4q4re5" path="res://polana_finished_v2.png" id="11_kmile"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o5aok"]
-bg_color = Color(0.25490198, 0.54509807, 0.5764706, 1)
-
 [node name="menu" type="Node2D" unique_id=785500823]
 script = ExtResource("1_cm8am")
 
@@ -118,17 +115,9 @@ theme_override_font_sizes/normal_font_size = 32
 text = "0"
 metadata/_edit_use_anchors_ = true
 
-[node name="Panel" type="Panel" parent="." unique_id=1120575496]
-z_index = -1
-offset_left = 2500.0
-offset_top = 505.0
-offset_right = 3299.0
-offset_bottom = 1843.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_o5aok")
-
 [node name="PolanaFinishedV2" type="Sprite2D" parent="." unique_id=234753818]
 z_index = -1
-position = Vector2(342, 643.00006)
+position = Vector2(370, 650)
 scale = Vector2(0.53582126, 0.53582126)
 texture = ExtResource("11_kmile")
 

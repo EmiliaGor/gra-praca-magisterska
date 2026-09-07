@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://cm3m20msa1slj"]
 
 [ext_resource type="Script" uid="uid://dw2505utwhuxg" path="res://sekcja trening/minigames/minigame_scripts/brick.gd" id="1_5p85m"]
-[ext_resource type="Texture2D" uid="uid://cfqtpdqt2wul4" path="res://icon.svg" id="2_mt0q5"]
+[ext_resource type="Texture2D" uid="uid://c6hga4vnjoeb6" path="res://sekcja trening/minigames/brick.png" id="2_eeoi2"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_5p85m"]
 friction = 0.0
 bounce = 1.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_llic7"]
-size = Vector2(127, 128)
+size = Vector2(90, 90)
 
 [sub_resource type="LabelSettings" id="LabelSettings_5p85m"]
 font_size = 64
@@ -21,18 +21,16 @@ max_contacts_reported = 2
 script = ExtResource("1_5p85m")
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=1980388843]
-position = Vector2(0, 2)
-texture = ExtResource("2_mt0q5")
+texture = ExtResource("2_eeoi2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1444325470]
-position = Vector2(0.5, 1)
 shape = SubResource("RectangleShape2D_llic7")
 
 [node name="hp_text" type="Label" parent="." unique_id=526266006]
-offset_left = -63.0
+offset_left = -45.0
 offset_top = -45.0
-offset_right = 64.0
-offset_bottom = 65.0
+offset_right = 45.0
+offset_bottom = 45.0
 label_settings = SubResource("LabelSettings_5p85m")
 horizontal_alignment = 1
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cew3txkr868pd"
-path="res://.godot/imported/menu treningu oto Stworek.png-0566477a9d495ff92d21d27ca4fd4c8d.ctex"
+uid="uid://bqg4y7ae2y5tx"
+path="res://.godot/imported/menu treningu depricated.png-bccbd5e80f315ceb97fd0a43b37ade4b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sekcja VN/VN_sprites/menu treningu oto Stworek.png"
-dest_files=["res://.godot/imported/menu treningu oto Stworek.png-0566477a9d495ff92d21d27ca4fd4c8d.ctex"]
+source_file="res://sekcja VN/VN_sprites/menu treningu depricated.png"
+dest_files=["res://.godot/imported/menu treningu depricated.png-bccbd5e80f315ceb97fd0a43b37ade4b.ctex"]
 
 [params]
 

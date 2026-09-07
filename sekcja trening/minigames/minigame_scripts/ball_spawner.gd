@@ -4,13 +4,13 @@ var loose_scene := preload("res://sekcja trening/minigames/loose_minigame.tscn")
 
 var ball_ammo_count: int
 var balls_on_screen: int
-@export var number_of_shots: int =3
+@export var number_of_shots: int =5
 
 var label
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	label = get_child(-1)
-	ball_ammo_count = 10
+	ball_ammo_count = 25
 	balls_on_screen = 0
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -22,7 +22,6 @@ func _process(delta):
 		get_parent().add_child(loose_scene.instantiate())
 		await get_tree().create_timer(2.0).timeout
 		train_globals.precyzja +=2 #punkty za przegraną
-
 		tree.call_deferred("change_scene_to_file", "res://sekcja trening/quiz.tscn")
 		call_deferred("queue_free")
 	

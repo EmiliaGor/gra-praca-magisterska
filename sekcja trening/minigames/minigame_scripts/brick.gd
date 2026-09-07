@@ -4,6 +4,7 @@ var label
 # Called when the node enters the scene tree for the first time.
 var win_scene := preload("res://sekcja trening/minigames/win_minigame.tscn")
 func _ready():
+	add_to_group("brick")
 	globals.brick_count += 1
 	hp=10
 	label = get_node("hp_text")
@@ -16,7 +17,7 @@ func _process(delta):
 func destructor():
 	globals.brick_count -= 1
 	if(globals.brick_count<=0):
-		get_parent().add_child(win_scene.instantiate())
+		get_parent().get_parent().add_child(win_scene.instantiate())
 		await get_tree().create_timer(2.0).timeout
 		train_globals.precyzja +=10 #punkty za wygraną
 		var tree = get_tree()

@@ -11,7 +11,8 @@ func _process(delta):
 
 
 func _on_body_entered(body):
-	if(body.name.begins_with("brick")): #there probably is better way to do this but this works
+	#class_name Brick
+	if body.is_in_group("brick"): #there probably is better way to do this but this works
 		body.hp -= 1
 		if body.hp <= 0:
 			body.destructor()
